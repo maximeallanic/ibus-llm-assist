@@ -10,7 +10,7 @@ set -euo pipefail
 # Pinned release fetched by the one-line install. scripts/release.sh fills both values when a release is cut; while
 # RELEASE_SHA256 is empty, the one-line install refuses to run and points to a checkout instead.
 RELEASE_VERSION=0.2.0
-RELEASE_SHA256='0f47f50109a6f541382069ee490cd09b8e5efc0f52bd4c27be849dff366a0243'
+RELEASE_SHA256='d1f3a654fd727d1f15f4a9fcb0c032414476d970ddc01195d45ba26ec136102d'
 RELEASE_URL="https://github.com/maximeallanic/ibus-llm-assist/releases/download/v${RELEASE_VERSION}/ibus-llm-assist-${RELEASE_VERSION}.tar.gz"
 
 # Runs when the script arrives through a pipe: download the pinned release over HTTPS, check its sha256 before
