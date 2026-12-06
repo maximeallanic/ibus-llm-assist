@@ -11,6 +11,15 @@ IBLA_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck source=lib/server.sh
 . "$IBLA_ROOT/lib/server.sh"
 
+# The one-line installer keeps the release it unpacked in ~/.cache/ibus-llm-assist/source-vX.Y.Z, because this script
+# lives there: once the engine is gone that copy has no use, and nothing of the installation should remain.
+remove_bootstrap_copy() {
+    local cache=${XDG_CACHE_HOME:-$HOME/.cache}/ibus-llm-assist
+    case "$IBLA_ROOT" in
+        "$cache"/source-v[0-9]*) run rm -rf -- "$IBLA_ROOT"; run rmdir --ignore-fail-on-non-empty -- "$cache" ;;
+    esac
+}
+
 PURGE=0
 KEEP_SERVER=0
 while [ $# -gt 0 ]; do
@@ -44,7 +53,7 @@ fi
 step "$(t 'Engine (needs sudo)')"
 ask "$(t 'Remove the engine from the system?')" y || exit 0
 remove_system_files
-[ -n "$DESTROOT" ] && exit 0
+if [ -n "$DESTROOT" ]; then remove_bootstrap_copy; exit 0; fi
 have ibus && run ibus write-cache && run ibus restart
 
 if [ "$KEEP_SERVER" = 0 ]; then
@@ -58,4 +67,5 @@ elif [ "$PURGE" = 1 ]; then
     # The schema is gone with the engine: clear its stored values directly.
     run dconf reset -f /io/github/maximeallanic/IBusLlmAssist/
 fi
+remove_bootstrap_copy
 good "$(t 'ibus-llm-assist is removed.')"

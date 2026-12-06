@@ -76,6 +76,10 @@ check_tree "$WORK/b"
 [ -x "$WORK/cache/ibus-llm-assist/source-v$(sed -n 's/^RELEASE_VERSION=//p' "$ROOT/install.sh")/uninstall.sh" ] \
     || fail "unpacked release not kept for uninstall.sh"
 no_download_left "after an install"
+echo "== uninstall.sh run from the unpacked release removes that copy too"
+XDG_CACHE_HOME="$WORK/cache" "$WORK/cache/ibus-llm-assist/source-v$(sed -n 's/^RELEASE_VERSION=//p' "$ROOT/install.sh")/uninstall.sh" \
+    --destroot "$WORK/b" --yes >"$WORK/bu.log" 2>&1 || { cat "$WORK/bu.log"; fail "uninstall from the release copy"; }
+[ ! -e "$WORK/cache/ibus-llm-assist" ] || fail "the unpacked release stayed after the uninstall"
 
 echo "== piped bootstrap refuses a tampered release and cleans up"
 cp "$WORK/release.tar.gz" "$WORK/tampered.tar.gz"

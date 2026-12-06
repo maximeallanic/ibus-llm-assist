@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ibus-llm-assist 0.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/maximeallanic/ibus-llm-assist/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 21:08+0100\n"
+"POT-Creation-Date: 2026-12-06 21:43+0100\n"
 "PO-Revision-Date: 2026-10-20 12:02+0200\n"
 "Last-Translator: Maxime Allanic\n"
 "Language-Team: French\n"
@@ -307,7 +307,7 @@ msgstr ""
 msgid "same as ./uninstall.sh"
 msgstr "comme ./uninstall.sh"
 
-#: install.sh:88 uninstall.sh:28 verify.sh:18
+#: install.sh:88 uninstall.sh:37 verify.sh:18
 #, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "Option inconnue : %s"
@@ -443,7 +443,7 @@ msgstr "Réglages : le menu clavier de la barre du haut."
 msgid "Uninstall: %s"
 msgstr "Désinstallation : %s"
 
-#: uninstall.sh:25
+#: uninstall.sh:34
 msgid ""
 "Usage: uninstall.sh [--dry-run] [-y] [--purge] [--keep-server] [--prefix "
 "DIR] [--destroot DIR]"
@@ -451,7 +451,7 @@ msgstr ""
 "Usage : uninstall.sh [--dry-run] [-y] [--purge] [--keep-server] [--prefix "
 "DIR] [--destroot DIR]"
 
-#: uninstall.sh:26
+#: uninstall.sh:35
 msgid ""
 "--purge also deletes the downloaded model, llama.cpp and your settings of "
 "the engine."
@@ -459,7 +459,7 @@ msgstr ""
 "--purge supprime aussi le modèle téléchargé, llama.cpp et vos réglages du "
 "moteur."
 
-#: uninstall.sh:32
+#: uninstall.sh:41
 msgid ""
 "Run the uninstaller as yourself, not as root: it asks for sudo when it needs "
 "it."
@@ -467,27 +467,27 @@ msgstr ""
 "Lancez le désinstallateur avec votre compte, pas en root : il demande sudo "
 "quand il en a besoin."
 
-#: uninstall.sh:36
+#: uninstall.sh:45
 msgid "Your keyboard layouts"
 msgstr "Vos dispositions de clavier"
 
-#: uninstall.sh:40
+#: uninstall.sh:49
 msgid "The engine is not installed: nothing to put back."
 msgstr "Le moteur n’est pas installé : rien à remettre."
 
-#: uninstall.sh:44
+#: uninstall.sh:53
 msgid "Engine (needs sudo)"
 msgstr "Moteur (demande sudo)"
 
-#: uninstall.sh:45
+#: uninstall.sh:54
 msgid "Remove the engine from the system?"
 msgstr "Retirer le moteur du système ?"
 
-#: uninstall.sh:51
+#: uninstall.sh:60
 msgid "Local language model server"
 msgstr "Serveur de modèle de langage local"
 
-#: uninstall.sh:61
+#: uninstall.sh:71
 msgid "ibus-llm-assist is removed."
 msgstr "ibus-llm-assist est retiré."
 
@@ -693,7 +693,10 @@ msgid ""
 "While the computer runs on its battery the model is not asked for a "
 "suggestion at every pause; the correction of finished sentences stays on. "
 "Off: suggestions go on on battery."
-msgstr "Tant que l'ordinateur fonctionne sur batterie, le modèle n'est pas sollicité à chaque pause ; la correction des phrases terminées reste active. Désactivé : les suggestions continuent sur batterie."
+msgstr ""
+"Tant que l'ordinateur fonctionne sur batterie, le modèle n'est pas sollicité "
+"à chaque pause ; la correction des phrases terminées reste active. "
+"Désactivé : les suggestions continuent sur batterie."
 
 #: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:28
 msgid "Work only in fields that say they hold prose"
@@ -707,7 +710,14 @@ msgid ""
 "GTK 4 does not say it for a GtkTextView unless patched (patches/gtk4), so "
 "this stays off by default: on, the engine is silent in every field that does "
 "not say it."
-msgstr "Un champ de recherche, un nom ou une ligne de commande n'est pas du texte à compléter, et charger le modèle pour chacun coûte cher. Un champ dit contenir de la prose par ses indications de saisie (correction orthographique, majuscules en début de phrase, complétion de mots ou multiligne) ; GTK 4 ne le dit pas pour un GtkTextView sans correctif (patches/gtk4), d'où la valeur désactivée par défaut : activé, le moteur reste muet dans tout champ qui ne le dit pas."
+msgstr ""
+"Un champ de recherche, un nom ou une ligne de commande n'est pas du texte à "
+"compléter, et charger le modèle pour chacun coûte cher. Un champ dit "
+"contenir de la prose par ses indications de saisie (correction "
+"orthographique, majuscules en début de phrase, complétion de mots ou "
+"multiligne) ; GTK 4 ne le dit pas pour un GtkTextView sans correctif "
+"(patches/gtk4), d'où la valeur désactivée par défaut : activé, le moteur "
+"reste muet dans tout champ qui ne le dit pas."
 
 #: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:33
 msgid "Base URL of the language model server"

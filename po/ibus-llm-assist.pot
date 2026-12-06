@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: ibus-llm-assist 0.2.0\n"
+"Project-Id-Version: ibus-llm-assist 0.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/maximeallanic/ibus-llm-assist/issues\n"
-"POT-Creation-Date: 2026-12-06 21:08+0100\n"
+"POT-Creation-Date: 2026-12-06 21:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -273,7 +273,7 @@ msgstr ""
 msgid "same as ./uninstall.sh"
 msgstr ""
 
-#: install.sh:88 uninstall.sh:28 verify.sh:18
+#: install.sh:88 uninstall.sh:37 verify.sh:18
 #, sh-printf-format
 msgid "Unknown option: %s"
 msgstr ""
@@ -395,45 +395,45 @@ msgstr ""
 msgid "Uninstall: %s"
 msgstr ""
 
-#: uninstall.sh:25
+#: uninstall.sh:34
 msgid ""
 "Usage: uninstall.sh [--dry-run] [-y] [--purge] [--keep-server] [--prefix "
 "DIR] [--destroot DIR]"
 msgstr ""
 
-#: uninstall.sh:26
+#: uninstall.sh:35
 msgid ""
 "--purge also deletes the downloaded model, llama.cpp and your settings of "
 "the engine."
 msgstr ""
 
-#: uninstall.sh:32
+#: uninstall.sh:41
 msgid ""
 "Run the uninstaller as yourself, not as root: it asks for sudo when it needs "
 "it."
 msgstr ""
 
-#: uninstall.sh:36
+#: uninstall.sh:45
 msgid "Your keyboard layouts"
 msgstr ""
 
-#: uninstall.sh:40
+#: uninstall.sh:49
 msgid "The engine is not installed: nothing to put back."
 msgstr ""
 
-#: uninstall.sh:44
+#: uninstall.sh:53
 msgid "Engine (needs sudo)"
 msgstr ""
 
-#: uninstall.sh:45
+#: uninstall.sh:54
 msgid "Remove the engine from the system?"
 msgstr ""
 
-#: uninstall.sh:51
+#: uninstall.sh:60
 msgid "Local language model server"
 msgstr ""
 
-#: uninstall.sh:61
+#: uninstall.sh:71
 msgid "ibus-llm-assist is removed."
 msgstr ""
 

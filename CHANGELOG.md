@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-06
+
+### Fixed
+
+- `uninstall.sh`, run from the copy the one-line installer unpacked in `~/.cache/ibus-llm-assist`, now removes that copy
+  too: nothing of the installation stays behind (found by installing and uninstalling in a clean Debian container).
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
