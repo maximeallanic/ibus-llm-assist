@@ -13,6 +13,7 @@ from .config import SCHEMA, is_local, server_config  # noqa: E402
 from .engine import LlmAssistEngine  # noqa: E402
 from .layouts import engines_xml, read_registry, user_layouts  # noqa: E402
 from .llm import LlmClient  # noqa: E402
+from .power import BatteryWatch  # noqa: E402
 
 BUS_NAME = 'io.github.maximeallanic.IBusLlmAssist'
 OBJECT_PATH = '/io/github/maximeallanic/IBusLlmAssist/Engine'
@@ -28,7 +29,7 @@ def serve() -> int:
     loop = GLib.MainLoop()
     bus.connect('disconnected', lambda *_: loop.quit())
     settings, serial = Gio.Settings.new(SCHEMA), itertools.count()
-    llm = LlmClient()
+    llm, power = LlmClient(), BatteryWatch()
 
     def configure(*_args) -> None:
         config = server_config(settings)
@@ -43,7 +44,7 @@ def serve() -> int:
     engines = []
 
     def create_engine(factory: IBus.Factory, name: str) -> IBus.Engine:
-        engine = LlmAssistEngine(llm, settings, engine_name=name, connection=bus.get_connection(),
+        engine = LlmAssistEngine(llm, settings, power, engine_name=name, connection=bus.get_connection(),
                                  object_path=f'{OBJECT_PATH}/{next(serial)}')
         engines.append(engine)  # IBus keeps no Python reference
         engine.connect('destroy', engines.remove)

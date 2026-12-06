@@ -12,9 +12,12 @@ Only to the server in the `endpoint` setting (default `http://127.0.0.1:8033`, t
 - for a suggestion: the text before the cursor, from the start of the third sentence before the current one;
 - for a correction: the finished sentence and the sentence before it.
 
-Nothing else: no text after the cursor, no window or application name, no identifier. The engine keeps nothing,
-writes nothing to disk and logs no text (its journal messages say only that a server failed or answered with an
-error).
+A request is never larger than 4096 bytes, and the engine looks at no more than the last 4096 characters before the
+cursor.
+
+Nothing else: no text after the cursor, no window or application name, no identifier. The engine keeps only the last
+sentences it checked, in memory, until the field loses the focus. It writes nothing to disk and logs no text (its
+journal messages say only that a server failed or answered with an error).
 
 ## The local server
 
@@ -35,6 +38,7 @@ that is not a loopback address. An API key, if the server needs one, is read fro
 
 ## Where it never runs
 
-Password and PIN fields, fields marked private or hidden by the application, terminals. The Suggestions and
+Password and PIN fields, fields for a number, a phone number, a URL, an e-mail address, a name, a date or a time,
+fields marked private or hidden by the application, terminals. The Suggestions and
 Corrections switches in the keyboard menu turn each feature off everywhere; `ibus-llm-assist disable` removes the
 engine from your input sources.

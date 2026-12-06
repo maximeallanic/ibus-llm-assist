@@ -1,11 +1,9 @@
 """Settings of the engine: the GSettings schema and the server it talks to."""
-import ipaddress
 import logging
 import os
 from pathlib import Path
-from urllib.parse import urlsplit
 
-from .llm import ServerConfig
+from .llm import ServerConfig, is_local  # noqa: F401  (is_local: re-exported for the callers of config)
 
 SCHEMA = 'io.github.maximeallanic.IBusLlmAssist'
 LOG = logging.getLogger('ibus-llm-assist')
@@ -33,14 +31,3 @@ def read_api_key(path: Path | None = None) -> str:
 def server_config(settings) -> ServerConfig:
     return ServerConfig(endpoint=settings.get_string('endpoint'), api=settings.get_string('server-api'),
                         model=settings.get_string('model'), api_key=read_api_key())
-
-
-def is_local(endpoint: str) -> bool:
-    """Whether endpoint is on this machine: a loopback address, or localhost."""
-    host = urlsplit(endpoint).hostname or ''
-    if host == 'localhost' or host.endswith('.localhost'):
-        return True
-    try:
-        return ipaddress.ip_address(host).is_loopback
-    except ValueError:
-        return False

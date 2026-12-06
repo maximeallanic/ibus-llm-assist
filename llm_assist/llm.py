@@ -15,9 +15,11 @@ The instructions never name a language: the model is told to stay in the languag
 """
 import json
 import logging
+import ipaddress
 import math
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from urllib.parse import urlsplit
 
 import gi
 
@@ -25,6 +27,8 @@ gi.require_version('Soup', '3.0')
 from gi.repository import Gio, GLib, Soup  # noqa: E402
 
 from .boundaries import cut_at_sentence_end, trim_to_word_end  # noqa: E402
+from .correction import in_form_of  # noqa: E402
+from .limits import fits  # noqa: E402
 
 LOG = logging.getLogger('ibus-llm-assist')
 
@@ -63,6 +67,17 @@ class ServerConfig:
     api_key: str = ''
 
 
+def is_local(endpoint: str) -> bool:
+    """Whether endpoint is on this machine: a loopback address, or localhost."""
+    host = urlsplit(endpoint).hostname or ''
+    if host == 'localhost' or host.endswith('.localhost'):
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
 def correction_max_tokens(sentence: str) -> int:
     return math.ceil(len(sentence.encode('utf-8')) * _CORRECTION_TOKENS_PER_BYTE) + _CORRECTION_TOKENS_EXTRA
 
@@ -83,6 +98,10 @@ class LlmClient:
             LOG.warning('Unknown server flavour %r, using %s', config.api, LLAMA_CPP)
             config = replace(config, api=LLAMA_CPP)
         self._config = config
+        # A server on this machine is reached directly: the system proxy would carry what is typed away from the
+        # machine whenever the loopback address is not excepted from it. A remote server may need the proxy.
+        resolver = None if is_local(config.endpoint) else Gio.ProxyResolver.get_default()
+        self._session.set_property('proxy-resolver', resolver)
         self._base = config.endpoint.rstrip('/')
         self._reported_down = False
         try:
@@ -93,6 +112,9 @@ class LlmClient:
     def complete(self, before: str, on_done: OnDone) -> Gio.Cancellable:
         """Likely continuation of before, cut at its first sentence end."""
         cancellable = Gio.Cancellable()
+        if not fits(before):
+            GLib.idle_add(lambda: on_done(None) or False)   # past the server's context: the controller bounds it
+            return cancellable
 
         def done(text: str | None) -> None:
             on_done(cut_at_sentence_end(text) if text else None)
@@ -130,6 +152,9 @@ class LlmClient:
     def correct(self, context: str, sentence: str, on_done: OnDone) -> Gio.Cancellable:
         """sentence corrected; context is the text before it, given to the model for meaning only."""
         texts = [context, sentence] if context.strip() else [sentence]
+        if not fits(''.join(texts)):
+            GLib.idle_add(lambda: on_done(None) or False)
+            return Gio.Cancellable()
         messages = ([{'role': 'system', 'content': CORRECT_INSTRUCTIONS}]
                     + [{'role': 'user', 'content': t} for t in texts])
         body = self._chat_body(messages, correction_max_tokens(sentence), 0.0)
@@ -137,7 +162,10 @@ class LlmClient:
         def answer(response: dict) -> str | None:
             # Cut by the token limit, a correction lacks the end of the sentence: applying it would delete it.
             choice = response['choices'][0]
-            return choice['message']['content'] if choice.get('finish_reason') == 'stop' else None
+            if choice.get('finish_reason') != 'stop':
+                return None
+            # Retyped in the normalisation form the person wrote in (the model answers composed).
+            return in_form_of(sentence, choice['message']['content'].strip())
 
         return self._post('/v1/chat/completions', body, answer, on_done)
 

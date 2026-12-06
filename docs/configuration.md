@@ -15,6 +15,8 @@ io.github.maximeallanic.IBusLlmAssist`; every change takes effect at once, witho
 | `completion-enabled` | `true` | suggest the rest of the sentence after a pause |
 | `correction-enabled` | `true` | correct each sentence once it is finished |
 | `pause-ms` | `400` | pause in typing, in milliseconds (100 to 5000), before a suggestion is asked for |
+| `pause-on-battery` | `true` | no suggestion is asked for while the computer runs on its battery (UPower); corrections go on |
+| `prose-fields-only` | `false` | work only in fields that say they hold prose; needs the [GTK patch](patches.md) for GtkTextView, Chrome already says it |
 | `endpoint` | `'http://127.0.0.1:8033'` | base URL of the server, without `/v1` |
 | `server-api` | `'llama.cpp'` | `llama.cpp` (llama-server) or `openai` (any OpenAI-compatible server, experimental) |
 | `model` | `''` | model name sent to the server; empty for the server's default |

@@ -61,10 +61,14 @@ a cloud service.
   sentence. Ctrl+Tab accepts, Escape dismisses, and typing the same letters keeps it. When no suggestion is shown,
   Ctrl+Tab goes to the application as usual.
 - **Corrections that do not rewrite you.** A sentence is corrected when you end it, changing as little as possible. A
-  guard drops any answer that changes more than 30 % of the sentence: the model fixes, it does not rephrase.
+  guard drops any answer that changes more than 30 % of the sentence, adds or drops a word, a symbol or a number: the
+  model fixes, it does not rephrase.
 - **Your keyboard layout stays.** The engine stands in for each of your layouts and keeps its keys, dead keys and
   Compose sequences.
-- **Quiet where it should be.** It never runs in password, PIN or private fields, nor in terminals.
+- **Quiet where it should be.** It never runs in password, PIN or private fields, nor in terminals, nor in a field
+  for a number, a phone number, an address, a name or a date. On battery it stops asking for suggestions
+  (`pause-on-battery`) and keeps correcting. An option limits it to fields that say they hold prose
+  (`prose-fields-only`, off by default).
 - **Two switches**, Suggestions and Corrections, in the keyboard menu of the top bar.
 - **Bring your own model.** Any instruction-tuned chat model served by llama-server. Other OpenAI-compatible servers
   (Ollama, vLLM, LM Studio…) are an **experimental** option, tested against a stub server and not yet against those
@@ -120,8 +124,9 @@ Small samples on one machine: read them as an order of magnitude, and run `dev/b
 
 ## What works without patches
 
-Everything works on stock GNOME 51 and GTK 4.24, with two exceptions that need a rebuilt package
-([docs/patches.md](docs/patches.md); the patches are in [`patches/`](patches) and are not upstream yet):
+Everything works on stock GNOME 51 and GTK 4.24, with exceptions that need a rebuilt package
+([docs/patches.md](docs/patches.md); the patches are in [`patches/`](patches); the GNOME Shell one is already merged
+upstream and arrives with a newer Shell):
 
 | You use | Stock GNOME 51 / GTK 4.24 | Patch |
 |---|---|---|
@@ -129,8 +134,9 @@ Everything works on stock GNOME 51 and GTK 4.24, with two exceptions that need a
 | A layout with a variant (`us+intl`, `fr+bepo`…) | GNOME Shell types with the plain layout, so the installer leaves these layouts alone | [gnome-shell](patches/gnome-shell) |
 | Translucent ghost text in single-line fields (GtkEntry, search fields) | Works, with the [CSS rule](docs/configuration.md#look-of-the-suggestion) | none |
 | Translucent ghost text in multi-line fields (GtkTextView) | Suggestion in italic, at full opacity | [gtk4](patches/gtk4) |
+| `prose-fields-only` on, in GtkTextView | The engine stays silent there (no hint reported) | [gtk4](patches/gtk4) |
 
-The recordings above were made with both patches and the CSS rule.
+The recordings above were made with the first two patches and the CSS rule.
 
 ## Limitations
 
@@ -193,6 +199,7 @@ The switches are in the keyboard menu. Everything else is in GSettings:
 
 ```sh
 gsettings set io.github.maximeallanic.IBusLlmAssist pause-ms 600                 # wait longer before suggesting
+gsettings set io.github.maximeallanic.IBusLlmAssist pause-on-battery false      # keep suggesting on battery
 gsettings set io.github.maximeallanic.IBusLlmAssist endpoint 'http://127.0.0.1:8080'   # another llama-server
 gsettings set io.github.maximeallanic.IBusLlmAssist server-api openai             # experimental: other servers
 gsettings set io.github.maximeallanic.IBusLlmAssist model 'my-model'

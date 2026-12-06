@@ -46,9 +46,11 @@ only delay the next suggestion.
    with the sentence before it as context, and an instruction to fix spelling, grammar, agreement, punctuation and
    accents in the language of the text, changing as little as possible.
 2. The answer replaces the sentence only if the sentence is still there, unchanged, before the cursor, and if the
-   correction changes at most 30 % of its graphemes (Levenshtein distance over user-perceived characters, so that an
-   accented letter, a kana or an Arabic letter each count once). Above that, the model rephrased: the answer is
-   dropped. Real corrections change at most 17 % in the bench ([benchmarks](benchmarks.md)).
+   correction changes at most 30 % of its graphemes, rounded up, and at least one (Levenshtein distance over
+   user-perceived characters, so that an accented letter, a kana or an Arabic letter each count once). Above that, the
+   model rephrased: the answer is dropped. Real corrections change at most 17 % in the bench
+   ([benchmarks](benchmarks.md)). The answer must also keep the sentence's structure: no word added or dropped, no
+   symbol, emoji, list marker or line break removed, every number with the same value in any script.
 3. The token budget of the answer is derived from the sentence's length in UTF-8 bytes, so that a long sentence in a
    script that takes several tokens per character is not cut.
 4. Ctrl+Z right after puts the sentence back as typed, and that sentence is not corrected again while the field keeps
@@ -56,7 +58,9 @@ only delay the next suggestion.
 
 ## Where it does nothing
 
-Fields whose input purpose is password, PIN or terminal, and fields with the "private" or "hidden text" hints. The
+Fields whose input purpose is password, PIN, terminal, digits, number, phone, URL, e-mail, name, date or time, and
+fields with the "private" or "hidden text" hints. With `prose-fields-only`, every field that does not report a prose
+hint. While the computer runs on its battery (and `pause-on-battery` is on), no suggestion is asked for. The
 engine can also skip corrections in fields marked "no spellcheck", but GNOME Shell 51 does not pass that hint to IBus.
 
 ## Settings and translations

@@ -12,6 +12,7 @@ from gi.repository import Gio, GLib, IBus  # noqa: E402
 from .controller import Controller  # noqa: E402
 from .i18n import _  # noqa: E402
 from .llm import LlmClient  # noqa: E402
+from .power import BatteryWatch  # noqa: E402
 
 # IBus.AttrType.HINT (IBUS_ATTR_TYPE_HINT), added in IBus 1.5.33: the engine names the role of a pre-edit segment and
 # the client picks the style. IBus.AttrPreedit.PREDICTION is its value for a suggestion (PyGObject declares that enum
@@ -53,9 +54,9 @@ def prediction_text(text: str) -> IBus.Text:
 class LlmAssistEngine(IBus.EngineSimple):
     __gtype_name__ = 'LlmAssistEngine'
 
-    def __init__(self, llm: LlmClient, settings: Gio.Settings, **kwargs) -> None:
+    def __init__(self, llm: LlmClient, settings: Gio.Settings, power: BatteryWatch | None = None, **kwargs) -> None:
         super().__init__(**kwargs)
-        self._settings = settings
+        self._settings, self._power = settings, power
         self._controller = Controller(self, llm, lambda ms, fn: GLib.timeout_add(ms, fn), GLib.source_remove)
         self._props = IBus.PropList()
         for key, label in _TOGGLES:
@@ -65,6 +66,9 @@ class LlmAssistEngine(IBus.EngineSimple):
                                              label=IBus.Text.new_from_string(label), visible=True))
         self._settings_handler = settings.connect('changed', lambda *_: self._sync_settings())
         self._sync_settings()
+        if power:
+            power.subscribe(self._controller.set_on_battery)
+            self._controller.set_on_battery(power.on_battery)
 
     # Sink
 
@@ -123,6 +127,8 @@ class LlmAssistEngine(IBus.EngineSimple):
         # the pause timer nor the requests the model still reads nor the handler on the settings every engine shares.
         self._controller.on_focus_out()
         self._settings.disconnect(self._settings_handler)
+        if self._power:
+            self._power.unsubscribe(self._controller.set_on_battery)
         IBus.EngineSimple.do_destroy(self)
 
     def do_property_activate(self, prop_name: str, prop_state: int) -> None:
@@ -133,6 +139,8 @@ class LlmAssistEngine(IBus.EngineSimple):
         self._controller.completion_enabled = self._settings.get_boolean('completion-enabled')
         self._controller.correction_enabled = self._settings.get_boolean('correction-enabled')
         self._controller.PAUSE_MS = self._settings.get_int('pause-ms')
+        self._controller.set_pause_on_battery(self._settings.get_boolean('pause-on-battery'))
+        self._controller.set_prose_fields_only(self._settings.get_boolean('prose-fields-only'))
         for i, (key, _label) in enumerate(_TOGGLES):
             prop = self._props.get(i)
             prop.set_state(IBus.PropState.CHECKED if self._settings.get_boolean(key) else IBus.PropState.UNCHECKED)

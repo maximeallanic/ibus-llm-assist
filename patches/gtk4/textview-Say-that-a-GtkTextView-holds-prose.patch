@@ -1,0 +1,49 @@
+Description: textview: Say that a GtkTextView holds prose (input-hints spellcheck)
+ GtkTextView, GtkEntry and GtkSearchEntry all report purpose FREE_FORM and
+ no input hint by default, so an input method cannot tell the multi-line
+ field of a text editor from a search box. An engine that completes or
+ corrects prose (ibus-llm-assist with prose-fields-only on) then has to
+ work in every field, or in none.
+ .
+ The text-input hints say what a field holds (spellcheck, word completion,
+ sentence capitalisation, multi-line); no protocol says "search field", and
+ an engine should not guess it from the application. A GtkTextView now says
+ it holds prose: input-hints defaults to GTK_INPUT_HINT_SPELLCHECK, which
+ the Wayland input method translates to the text-input spellcheck hint.
+ Anything that sets input-hints (or the property at construction) replaces
+ it, GtkEntry and GtkSearchEntry keep none.
+ .
+ The property's declared default is GTK_INPUT_HINT_SPELLCHECK too, so that
+ the default-value test of the testsuite (testsuite/gtk/defaultvalue.c)
+ sees the value an untouched text view reports.
+Author: Maxime Allanic <7780671+maximeallanic@users.noreply.github.com>
+Forwarded: no
+Last-Update: 2026-11-22
+---
+--- a/gtk/gtktextview.c
++++ b/gtk/gtktextview.c
+@@ -2035,6 +2035,12 @@
+   priv->im_context = gtk_im_multicontext_new ();
+   gtk_im_context_set_client_widget (priv->im_context, GTK_WIDGET (text_view));
+ 
++  /* A text view holds text to be written, not a keyword or a command: say so,
++   * the one signal text-input and IBus carry for it. Input methods that
++   * complete or correct prose (and must not in a search entry, which reports
++   * nothing) read it. An application that sets input-hints replaces it. */
++  g_object_set (priv->im_context, "input-hints", GTK_INPUT_HINT_SPELLCHECK, NULL);
++
+   g_signal_connect (priv->im_context, "commit",
+                     G_CALLBACK (gtk_text_view_commit_handler), text_view);
+   g_signal_connect (priv->im_context, "preedit-start",
+diff --git a/gtk/gtktextview.c b/gtk/gtktextview.c
+--- a/gtk/gtktextview.c
++++ b/gtk/gtktextview.c
+@@ -1194,7 +1194,7 @@
+    */
+   props[PROP_INPUT_HINTS] = g_param_spec_flags ("input-hints", NULL, NULL,
+                                                 GTK_TYPE_INPUT_HINTS,
+-                                                GTK_INPUT_HINT_NONE,
++                                                GTK_INPUT_HINT_SPELLCHECK,
+                                                 G_PARAM_READWRITE | G_PARAM_STATIC_NAME | G_PARAM_EXPLICIT_NOTIFY);
+ 
+ 

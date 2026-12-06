@@ -4,6 +4,7 @@ PyGObject misreads PangoLogAttr (a struct of bit fields), so pango_get_log_attrs
 bits are read by mask. Offsets are Python code-point offsets, the unit IBus uses for surrounding text.
 """
 import ctypes
+import unicodedata
 
 _pango = ctypes.CDLL('libpango-1.0.so.0')
 _pango.pango_language_get_default.restype = ctypes.c_void_p
@@ -45,10 +46,70 @@ def graphemes(text: str) -> list[str]:
     return out
 
 
+# Characters that join letters into one word (UAX #29 MidLetter and the apostrophes of MidNumLet): "J'ai", "l·l".
+# The full stop, also MidNumLet, is left out so that "site.Pour" stays two words.
+_JOINERS = frozenset('\'\u2019\u02bc\uff07\u00b7\u0387\u05f4\u2027\ufe13\ufe55')
+
+
+def is_line_break(char: str) -> bool:
+    """Whether char ends a line: the line boundaries of str.splitlines (LF, CR, NEL, U+2028, U+2029 and others)."""
+    return len((char + '.').splitlines()) > 1
+
+
+def _is_word_part(grapheme: str) -> bool:
+    return unicodedata.category(grapheme[0])[0] in 'LMN'
+
+
+def tokens(text: str) -> list[str]:
+    """The words and marks of text, spaces dropped and line breaks kept as marks.
+
+    A word is a run of letters, marks and digits, joined by an apostrophe-like character: scripts written without
+    spaces (Chinese, Japanese, Thai) make one word of a whole run. A mark is any other grapheme that is not a space:
+    punctuation, symbol, emoji, line break.
+    """
+    out: list[str] = []
+    parts = graphemes(text)
+    word = ''
+    for i, g in enumerate(parts):
+        if _is_word_part(g):
+            word += g
+            continue
+        if word and g in _JOINERS and i + 1 < len(parts) and _is_word_part(parts[i + 1]):
+            word += g
+            continue
+        if word:
+            out.append(word)
+            word = ''
+        if is_line_break(g) or not g.isspace():
+            out.append(g)
+    if word:
+        out.append(word)
+    return out
+
+
+def is_word(token: str) -> bool:
+    return _is_word_part(token)
+
+
+# Scripts that write no full stop and separate sentences with a space (Thai, Lao, Khmer): UAX #29 finds no sentence
+# end in them, so a space after a letter of these scripts is taken as the end of the sentence or clause before it.
+_SPACE_SEPARATED = ('THAI', 'LAO', 'KHMER')
+
+
+def _space_ends_sentence(text: str, i: int) -> bool:
+    """Whether the run of spaces that ends at offset i closes a sentence of a script without full stop."""
+    if not text[i - 1].isspace() or (i < len(text) and text[i].isspace()):
+        return False
+    j = i - 1
+    while j > 0 and text[j - 1].isspace():
+        j -= 1
+    return j > 0 and unicodedata.name(text[j - 1], '').startswith(_SPACE_SEPARATED) and not is_line_break(text[i - 1])
+
+
 def _sentence_boundaries(text: str) -> list[int]:
     """Offsets inside or at the end of text where a sentence ends, ignoring the boundary at the end of text."""
     attrs = _attrs(text + _NEXT)
-    return [i for i in range(1, len(text) + 1) if attrs[i] & _SENTENCE_BOUNDARY]
+    return [i for i in range(1, len(text) + 1) if attrs[i] & _SENTENCE_BOUNDARY or _space_ends_sentence(text, i)]
 
 
 def ends_sentence(text: str, offset: int) -> bool:

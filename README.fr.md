@@ -63,12 +63,14 @@ par une extension de navigateur ni par un service en ligne.
   fin de la phrase. Ctrl+Tab accepte, Échap efface, et taper les mêmes lettres la conserve. Sans suggestion affichée,
   Ctrl+Tab va à l'application comme d'habitude.
 - **Des corrections qui ne vous réécrivent pas.** Une phrase est corrigée quand vous la terminez, en changeant le moins
-  possible. Un garde-fou écarte toute réponse qui change plus de 30 % de la phrase : le modèle corrige, il ne reformule
-  pas.
+  possible. Un garde-fou écarte toute réponse qui change plus de 30 % de la phrase, ajoute ou retire un mot, un
+  symbole ou un nombre : le modèle corrige, il ne reformule pas.
 - **Votre disposition de clavier reste.** Le moteur prend la place de chacune de vos dispositions et en garde les
   touches, les touches mortes et les séquences Compose.
 - **Discret là où il faut.** Il ne s'active jamais dans les champs de mot de passe, de code PIN ou privés, ni dans les
-  terminaux.
+  terminaux, ni dans un champ de nombre, de téléphone, d'adresse, de nom ou de date. Sur batterie, il cesse de
+  demander des suggestions (`pause-on-battery`) et continue de corriger. Une option le limite aux champs qui disent
+  contenir de la prose (`prose-fields-only`, désactivée par défaut).
 - **Deux interrupteurs**, Suggestions et Corrections, dans le menu clavier de la barre du haut.
 - **Le modèle de votre choix.** Tout modèle de conversation servi par llama-server. Les autres serveurs compatibles
   OpenAI (Ollama, vLLM, LM Studio…) sont une option **expérimentale**, testée contre un serveur factice et pas encore
@@ -127,8 +129,8 @@ Petits échantillons, une seule machine : c'est un ordre de grandeur, et `dev/be
 
 ## Ce qui marche sans correctif
 
-Tout marche avec GNOME 51 et GTK 4.24 d'origine, sauf deux cas qui demandent un paquet recompilé
-([docs/patches.md](docs/patches.md) ; les correctifs sont dans [`patches/`](patches) et ne sont pas encore en amont) :
+Tout marche avec GNOME 51 et GTK 4.24 d'origine, sauf quelques cas qui demandent un paquet recompilé
+([docs/patches.md](docs/patches.md) ; les correctifs sont dans [`patches/`](patches) ; celui de GNOME Shell est déjà fusionné en amont et arrive avec un Shell plus récent) :
 
 | Vous utilisez | GNOME 51 / GTK 4.24 d'origine | Correctif |
 |---|---|---|
@@ -136,6 +138,7 @@ Tout marche avec GNOME 51 et GTK 4.24 d'origine, sauf deux cas qui demandent un 
 | Une disposition avec variante (`us+intl`, `fr+bepo`…) | GNOME Shell tape avec la disposition de base : l'installateur laisse ces dispositions telles quelles | [gnome-shell](patches/gnome-shell) |
 | Texte fantôme translucide dans les champs d'une ligne (GtkEntry, recherche) | Marche, avec la [règle CSS](docs/configuration.md#look-of-the-suggestion) | aucun |
 | Texte fantôme translucide dans les champs multilignes (GtkTextView) | Suggestion en italique, opaque | [gtk4](patches/gtk4) |
+| `prose-fields-only` activé, dans un GtkTextView | Le moteur y reste muet (aucune indication signalée) | [gtk4](patches/gtk4) |
 
 Les enregistrements ci-dessus ont été faits avec les deux correctifs et la règle CSS.
 

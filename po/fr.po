@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ibus-llm-assist 0.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/maximeallanic/ibus-llm-assist/"
 "issues\n"
-"POT-Creation-Date: 2026-10-20 12:49+0200\n"
+"POT-Creation-Date: 2026-12-06 21:08+0100\n"
 "PO-Revision-Date: 2026-10-20 12:02+0200\n"
 "Last-Translator: Maxime Allanic\n"
 "Language-Team: French\n"
@@ -216,11 +216,11 @@ msgid "{endpoint} is not on this machine: what you type is sent there"
 msgstr ""
 "{endpoint} n’est pas sur cette machine : ce que vous tapez y est envoyé"
 
-#: llm_assist/engine.py:24
+#: llm_assist/engine.py:32
 msgid "Corrections"
 msgstr "Corrections"
 
-#: llm_assist/engine.py:24
+#: llm_assist/engine.py:32
 msgid "Suggestions"
 msgstr "Suggestions"
 
@@ -239,11 +239,11 @@ msgstr ""
 "Clavier {layout}, avec suggestions et corrections par un modèle de langage "
 "local"
 
-#: install.sh:35
+#: install.sh:49
 msgid "Usage: install.sh [options]"
 msgstr "Usage : install.sh [options]"
 
-#: install.sh:37
+#: install.sh:51
 msgid ""
 "Installs the ibus-llm-assist engine (asks for sudo for the system files), "
 "optionally a local language model\n"
@@ -255,72 +255,72 @@ msgstr ""
 "de langage local dans votre dossier personnel, et active le moteur pour vos "
 "dispositions de clavier."
 
-#: install.sh:40
+#: install.sh:54
 msgid "print what would be done, change nothing"
 msgstr "afficher ce qui serait fait, sans rien changer"
 
-#: install.sh:41
+#: install.sh:55
 msgid "answer yes to every question"
 msgstr "répondre oui à toutes les questions"
 
-#: install.sh:42
+#: install.sh:56
 msgid "do not install missing system packages"
 msgstr "ne pas installer les paquets système manquants"
 
-#: install.sh:43
+#: install.sh:57
 msgid "do not set up the local language model server"
 msgstr "ne pas mettre en place le serveur de modèle local"
 
-#: install.sh:44
+#: install.sh:58
 msgid "port of the local server (default 8033)"
 msgstr "port du serveur local (8033 par défaut)"
 
-#: install.sh:45
+#: install.sh:59
 msgid "use this server instead (implies --no-server)"
 msgstr "utiliser ce serveur à la place (implique --no-server)"
 
-#: install.sh:46
+#: install.sh:60
 msgid "llama.cpp (default) or openai"
 msgstr "llama.cpp (par défaut) ou openai"
 
-#: install.sh:47
+#: install.sh:61
 msgid "model name to send to the server"
 msgstr "nom du modèle à envoyer au serveur"
 
-#: install.sh:48
+#: install.sh:62
 msgid "install only; turn it on later with \"ibus-llm-assist enable\""
 msgstr ""
 "installer seulement ; activer plus tard avec « ibus-llm-assist enable »"
 
-#: install.sh:49
+#: install.sh:63
 msgid "where the program goes (default /usr/local)"
 msgstr "où va le programme (/usr/local par défaut)"
 
-#: install.sh:50
+#: install.sh:64
 msgid ""
 "stage the system files under DIR (packaging, tests); nothing else is done"
 msgstr ""
 "préparer les fichiers système sous DIR (paquets, tests) ; rien d’autre n’est "
 "fait"
 
-#: install.sh:51
+#: install.sh:65
 msgid "same as ./uninstall.sh"
 msgstr "comme ./uninstall.sh"
 
-#: install.sh:74 uninstall.sh:28 verify.sh:18
+#: install.sh:88 uninstall.sh:28 verify.sh:18
 #, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "Option inconnue : %s"
 
-#: install.sh:78
+#: install.sh:92
 msgid "--server-api is llama.cpp or openai"
 msgstr "--server-api vaut llama.cpp ou openai"
 
-#: install.sh:79
+#: install.sh:93
 msgid "--port takes a number"
 msgstr "--port attend un nombre"
 
-#: install.sh:84
+#: install.sh:98
 msgid ""
 "Run the installer as yourself, not as root: it asks for sudo when it needs "
 "it."
@@ -328,15 +328,15 @@ msgstr ""
 "Lancez l’installateur avec votre compte, pas en root : il demande sudo quand "
 "il en a besoin."
 
-#: install.sh:86
+#: install.sh:100
 msgid "Python 3 is needed."
 msgstr "Python 3 est nécessaire."
 
-#: install.sh:88
+#: install.sh:102
 msgid "Python 3.10 or newer is needed."
 msgstr "Python 3.10 ou plus récent est nécessaire."
 
-#: install.sh:90
+#: install.sh:104
 msgid ""
 "No desktop session found: run the installer from a terminal of your desktop "
 "session."
@@ -344,7 +344,7 @@ msgstr ""
 "Aucune session de bureau trouvée : lancez l’installateur depuis un terminal "
 "de votre session de bureau."
 
-#: install.sh:93
+#: install.sh:107
 msgid ""
 "Only GNOME is tested. Elsewhere, add the engine yourself with \"ibus-setup\" "
 "after the install."
@@ -352,7 +352,7 @@ msgstr ""
 "Seul GNOME est testé. Ailleurs, ajoutez vous-même le moteur avec « ibus-"
 "setup » après l’installation."
 
-#: install.sh:115
+#: install.sh:129
 msgid ""
 "Suggests the rest of your sentence (Ctrl+Tab accepts) and corrects each "
 "finished sentence, with a language model that runs on this computer."
@@ -360,37 +360,37 @@ msgstr ""
 "Propose la suite de votre phrase (Ctrl+Tab accepte) et corrige chaque phrase "
 "terminée, avec un modèle de langage qui tourne sur cet ordinateur."
 
-#: install.sh:116
+#: install.sh:130
 msgid "Dry run: nothing will be changed."
 msgstr "Essai à blanc : rien ne sera modifié."
 
-#: install.sh:118
+#: install.sh:132
 msgid "1/5 System packages"
 msgstr "1/5 Paquets système"
 
-#: install.sh:120
+#: install.sh:134
 msgid "Missing system packages: see above."
 msgstr "Paquets système manquants : voir ci-dessus."
 
-#: install.sh:122
+#: install.sh:136
 #, sh-printf-format
 msgid "2/5 Engine (into %s, needs sudo)"
 msgstr "2/5 Moteur (dans %s, demande sudo)"
 
-#: install.sh:125
+#: install.sh:139
 #, sh-printf-format
 msgid "Staged under %s."
 msgstr "Préparé sous %s."
 
-#: install.sh:129
+#: install.sh:143
 msgid "3/5 Language model server"
 msgstr "3/5 Serveur de modèle de langage"
 
-#: install.sh:131
+#: install.sh:145
 msgid "Skipped: the engine will use the server you configured."
 msgstr "Ignoré : le moteur utilisera le serveur que vous avez configuré."
 
-#: install.sh:133
+#: install.sh:147
 msgid ""
 "No local server set up. The engine stays silent until a server answers (docs/"
 "configuration.md)."
@@ -398,27 +398,27 @@ msgstr ""
 "Aucun serveur local mis en place. Le moteur reste muet tant qu’aucun serveur "
 "ne répond (docs/configuration.md)."
 
-#: install.sh:137
+#: install.sh:151
 msgid "4/5 Your keyboard layouts"
 msgstr "4/5 Vos dispositions de clavier"
 
-#: install.sh:139
+#: install.sh:153
 msgid "Skipped: run \"ibus-llm-assist enable\" when you are ready."
 msgstr "Ignoré : lancez « ibus-llm-assist enable » quand vous serez prêt."
 
-#: install.sh:141
+#: install.sh:155
 msgid "Not turned on: see the message above."
 msgstr "Non activé : voir le message ci-dessus."
 
-#: install.sh:144
+#: install.sh:158
 msgid "5/5 Check"
 msgstr "5/5 Vérification"
 
-#: install.sh:146
+#: install.sh:160
 msgid "Dry run finished: nothing was changed."
 msgstr "Essai à blanc terminé : rien n’a été modifié."
 
-#: install.sh:150
+#: install.sh:164
 msgid ""
 "Done. Type in any application, pause, and press Ctrl+Tab to accept a "
 "suggestion."
@@ -426,7 +426,7 @@ msgstr ""
 "Terminé. Tapez dans n’importe quelle application, marquez une pause, puis "
 "appuyez sur Ctrl+Tab pour accepter une suggestion."
 
-#: install.sh:152
+#: install.sh:166
 msgid ""
 "Installed, with the problems listed above. docs/troubleshooting.md explains "
 "each one."
@@ -434,11 +434,11 @@ msgstr ""
 "Installé, avec les problèmes listés ci-dessus. docs/troubleshooting.md "
 "explique chacun."
 
-#: install.sh:154
+#: install.sh:168
 msgid "Settings: the keyboard menu in the top bar."
 msgstr "Réglages : le menu clavier de la barre du haut."
 
-#: install.sh:155
+#: install.sh:169
 #, sh-printf-format
 msgid "Uninstall: %s"
 msgstr "Désinstallation : %s"
@@ -685,10 +685,35 @@ msgid "Pause in typing, in milliseconds, before a suggestion is asked for"
 msgstr "Pause de frappe, en millisecondes, avant de demander une suggestion"
 
 #: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:23
+msgid "Pause the suggestions on battery"
+msgstr "Suspendre les suggestions sur batterie"
+
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:24
+msgid ""
+"While the computer runs on its battery the model is not asked for a "
+"suggestion at every pause; the correction of finished sentences stays on. "
+"Off: suggestions go on on battery."
+msgstr "Tant que l'ordinateur fonctionne sur batterie, le modèle n'est pas sollicité à chaque pause ; la correction des phrases terminées reste active. Désactivé : les suggestions continuent sur batterie."
+
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:28
+msgid "Work only in fields that say they hold prose"
+msgstr "Ne travailler que dans les champs qui disent contenir de la prose"
+
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:29
+msgid ""
+"A search box, a name or a command line is not text to complete, and a fresh "
+"model load for each is costly. A field says it holds prose through its input "
+"hints (spell-check, capitalised sentences, word completion or multi-line); "
+"GTK 4 does not say it for a GtkTextView unless patched (patches/gtk4), so "
+"this stays off by default: on, the engine is silent in every field that does "
+"not say it."
+msgstr "Un champ de recherche, un nom ou une ligne de commande n'est pas du texte à compléter, et charger le modèle pour chacun coûte cher. Un champ dit contenir de la prose par ses indications de saisie (correction orthographique, majuscules en début de phrase, complétion de mots ou multiligne) ; GTK 4 ne le dit pas pour un GtkTextView sans correctif (patches/gtk4), d'où la valeur désactivée par défaut : activé, le moteur reste muet dans tout champ qui ne le dit pas."
+
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:33
 msgid "Base URL of the language model server"
 msgstr "URL de base du serveur de modèle de langage"
 
-#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:24
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:34
 msgid ""
 "Without /v1. Anything other than a loopback address sends what you type to "
 "that machine."
@@ -696,13 +721,13 @@ msgstr ""
 "Sans /v1. Toute adresse autre que la boucle locale envoie ce que vous tapez "
 "à cette machine."
 
-#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:28
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:38
 msgid ""
 "Kind of server: llama.cpp (llama-server) or any OpenAI-compatible server"
 msgstr ""
 "Type de serveur : llama.cpp (llama-server) ou tout serveur compatible OpenAI"
 
-#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:32
+#: data/io.github.maximeallanic.IBusLlmAssist.gschema.xml:42
 msgid "Model name sent to the server; empty for the server's default"
 msgstr ""
 "Nom du modèle envoyé au serveur ; vide pour celui du serveur par défaut"
