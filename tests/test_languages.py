@@ -1,5 +1,6 @@
 """The guards of the typing assistant in scripts that are not Latin (the engine answers in the language of the text, whatever it is):
 edit distance, sentence ends, completion cleaning, in CJK, Arabic, Devanagari, Thai and with combining marks."""
+import ctypes
 import unittest
 
 from tests import _path  # noqa: F401
@@ -7,6 +8,8 @@ from llm_assist.boundaries import cut_at_sentence_end, ends_sentence, graphemes,
 from llm_assist.completion import Suggestion, clean_completion
 from llm_assist.correction import in_form_of, is_light_edit
 from llm_assist.limits import fits
+
+PANGO_VERSION = ctypes.CDLL('libpango-1.0.so.0').pango_version()   # 10000 * major + 100 * minor + micro
 
 
 class LightEditTest(unittest.TestCase):
@@ -69,8 +72,11 @@ class SentenceEndTest(unittest.TestCase):
 
 
 class GraphemeTest(unittest.TestCase):
+    @unittest.skipIf(PANGO_VERSION < 15400, 'Pango before 1.54 (Ubuntu 24.04 has 1.52) does not join conjuncts')
+    def test_indic_conjunct_is_one_character(self):
+        self.assertEqual(len(graphemes('क्षि')), 1)       # Devanagari conjunct with a vowel sign (Unicode 15.1, GB9c)
+
     def test_user_perceived_characters(self):
-        self.assertEqual(len(graphemes('क्षि')), 1)       # Devanagari conjunct with a vowel sign
         self.assertEqual(len(graphemes('ก็')), 1)         # Thai consonant and mark
         self.assertEqual(len(graphemes('한')), 1)
         self.assertEqual(len(graphemes('한')), 1)   # Hangul jamo of one syllable

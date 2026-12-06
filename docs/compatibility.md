@@ -45,6 +45,9 @@ What the distributions ship (2026-10-20):
 
 The unit tests run on IBus 1.5.26, 1.5.29 and 1.5.35; the desktop is tested on Debian testing only.
 
+Pango before 1.54 (Ubuntu 24.04 ships 1.52) does not join a Devanagari conjunct into one user-perceived character, so
+the correction guard counts it as two: slightly stricter there, nothing else changes.
+
 ## Applications
 
 The engine works in applications that talk to IBus and report the text around the cursor ("surrounding text").
