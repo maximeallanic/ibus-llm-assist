@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-06
+
+### Fixed
+
+- `uninstall.sh` stopped after removing the engine when no IBus daemon was running (`ibus restart` failed): the local
+  server and the settings were not removed. Found in the same clean-container run.
+
 ## [0.2.1] - 2026-12-06
 
 ### Fixed

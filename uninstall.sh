@@ -54,7 +54,11 @@ step "$(t 'Engine (needs sudo)')"
 ask "$(t 'Remove the engine from the system?')" y || exit 0
 remove_system_files
 if [ -n "$DESTROOT" ]; then remove_bootstrap_copy; exit 0; fi
-have ibus && run ibus write-cache && run ibus restart
+if have ibus; then
+    run ibus write-cache
+    # No daemon (a session without IBus, a text console): there is nothing to restart, and the rest must still run.
+    run ibus restart || warn "$(t 'IBus is not running: nothing to restart.')"
+fi
 
 if [ "$KEEP_SERVER" = 0 ]; then
     step "$(t 'Local language model server')"
