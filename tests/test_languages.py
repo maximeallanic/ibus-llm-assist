@@ -71,6 +71,39 @@ class SentenceEndTest(unittest.TestCase):
             self.assertTrue(ends_sentence(text, len(text)), text)
 
 
+class SentenceEndsUax29MissesTest(unittest.TestCase):
+    def test_greek_question_mark_is_a_semicolon(self):
+        for text in ('Τι κάνεις; ', 'Τι κάνεις;', 'Τι κάνεις\u037e '):
+            self.assertTrue(ends_sentence(text, len(text)), text)
+        self.assertEqual(cut_at_sentence_end('Τι κάνεις; Καλά'), 'Τι κάνεις;')
+        self.assertEqual(sentence_start_before('Τι κάνεις; Καλά', len('Τι κάνεις; Καλά')), len('Τι κάνεις; '))
+
+    def test_a_semicolon_elsewhere_ends_nothing(self):
+        for text in ('x = 1; ', 'int main(); ', 'a;b '):
+            self.assertFalse(ends_sentence(text, len(text)), text)
+
+    def test_tibetan_shad(self):
+        text = 'ང་སློབ་གྲྭར་ཕྱིན། '
+        self.assertTrue(ends_sentence(text, len(text)))
+        self.assertFalse(ends_sentence('ང་སློབ་གྲྭར་', len('ང་སློབ་གྲྭར་')))
+
+
+class PromptsNameNoLanguageTest(unittest.TestCase):
+    def test_instructions_ask_for_the_language_of_the_text(self):
+        from llm_assist.llm import COMPLETE_INSTRUCTIONS, CORRECT_INSTRUCTIONS
+        for text in (COMPLETE_INSTRUCTIONS, CORRECT_INSTRUCTIONS):
+            self.assertIn('language of the text', text)
+            for name in ('French', 'English', 'German', 'Spanish', 'Arabic', 'Chinese', 'Japanese'):
+                self.assertNotIn(name, text)
+
+    def test_german_french_english_corrections_are_light_edits(self):
+        for original, corrected in (('Ich habe gestern ein Buch gelessen.', 'Ich habe gestern ein Buch gelesen.'),
+                                    ('Das ist ein Tset.', 'Das ist ein Test.'),
+                                    ('Il a ete tres content.', 'Il a été très content.'),
+                                    ('I definately agree.', 'I definitely agree.')):
+            self.assertTrue(is_light_edit(original, corrected), original)
+
+
 class GraphemeTest(unittest.TestCase):
     @unittest.skipIf(PANGO_VERSION < 15400, 'Pango before 1.54 (Ubuntu 24.04 has 1.52) does not join conjuncts')
     def test_indic_conjunct_is_one_character(self):

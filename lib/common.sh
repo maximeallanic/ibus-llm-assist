@@ -2,7 +2,7 @@
 # Shared helpers of install.sh, uninstall.sh and verify.sh: messages, translations, prompts, privileged steps,
 # distribution detection. Sourced, never run.
 
-IBLA_VERSION=0.2.2
+IBLA_VERSION=0.2.3
 IBLA_REPO=maximeallanic/ibus-llm-assist
 IBLA_SCHEMA=io.github.maximeallanic.IBusLlmAssist
 IBLA_DOMAIN=ibus-llm-assist

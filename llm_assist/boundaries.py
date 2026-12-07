@@ -106,10 +106,35 @@ def _space_ends_sentence(text: str, i: int) -> bool:
     return j > 0 and unicodedata.name(text[j - 1], '').startswith(_SPACE_SEPARATED) and not is_line_break(text[i - 1])
 
 
+# Sentence ends UAX #29 does not know: the Greek question mark, which is written as the semicolon (U+037E is the same
+# mark and normalises to it) and ends the sentence only after a Greek letter, and the Tibetan shad.
+_GREEK_QUESTION_MARKS = ';\u037e'
+_TIBETAN_SHAD = '\u0f0d'
+
+
+def _terminator_ends_sentence(text: str, i: int) -> bool:
+    """Whether the spaces that end at offset i follow a sentence end that UAX #29 does not carry (see above)."""
+    if i < len(text) and text[i].isspace():
+        return False
+    j = i
+    while j > 0 and text[j - 1].isspace():
+        j -= 1
+    if j == 0 or j == i and i < len(text):   # the mark is followed by a space or ends the text
+        return False
+    mark = text[j - 1]
+    if mark == _TIBETAN_SHAD:
+        return True
+    if mark not in _GREEK_QUESTION_MARKS:
+        return False
+    greek_before = j > 1 and unicodedata.name(text[j - 2], '').startswith('GREEK') and text[j - 2].isalpha()
+    return greek_before or mark == '\u037e'
+
+
 def _sentence_boundaries(text: str) -> list[int]:
     """Offsets inside or at the end of text where a sentence ends, ignoring the boundary at the end of text."""
     attrs = _attrs(text + _NEXT)
-    return [i for i in range(1, len(text) + 1) if attrs[i] & _SENTENCE_BOUNDARY or _space_ends_sentence(text, i)]
+    return [i for i in range(1, len(text) + 1)
+            if attrs[i] & _SENTENCE_BOUNDARY or _space_ends_sentence(text, i) or _terminator_ends_sentence(text, i)]
 
 
 def ends_sentence(text: str, offset: int) -> bool:

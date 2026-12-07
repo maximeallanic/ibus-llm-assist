@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: ibus-llm-assist 0.2.2\n"
+"Project-Id-Version: ibus-llm-assist 0.2.3\n"
 "Report-Msgid-Bugs-To: https://github.com/maximeallanic/ibus-llm-assist/issues\n"
 "POT-Creation-Date: 2026-12-06 22:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"

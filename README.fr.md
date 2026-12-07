@@ -151,6 +151,9 @@ Les enregistrements ci-dessus ont été faits avec les deux correctifs et la rè
   dictionnaire qu'il n'a pas ; les suggestions après une espace ou une ponctuation marchent.
 - **La qualité suit le modèle.** Gemma 4 E2B est petit : il a manqué une correction japonaise sur huit au banc
   d'essai, et il lui arrive de n'avoir aucune suggestion. Un modèle plus gros fait mieux, au prix de la vitesse.
+- **Abréviations et ordinaux** (`Dr.`, `Mr.`, le `am 3. Mai` allemand) : les règles de phrase d'Unicode ne
+  connaissent aucune liste d'abréviations, le texte jusqu'à un tel point est donc pris pour une phrase finie et envoyé
+  en correction (il ne change que si le modèle y trouve une vraie faute).
 - **Chrome** souligne la suggestion, opaque : il ignore l'indice « prediction » du protocole de saisie de Wayland.
 - **GTK 3, Qt, Electron, Firefox** : non testés. **Autres bureaux** (KDE Plasma…) : le moteur s'ajoute avec
   `ibus-setup`, sans test.

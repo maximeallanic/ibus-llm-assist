@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-07
+
+### Fixed
+
+- A Greek sentence ending with the question mark (the semicolon, or U+037E) and a Tibetan one ending with the shad
+  were never taken for finished, so they were neither corrected nor used as context for a completion.
+
 ## [0.2.2] - 2026-12-06
 
 ### Fixed

@@ -145,6 +145,9 @@ The recordings above were made with the first two patches and the CSS rule.
   Devanagari, Thai…) work.
 - **Thai, Lao, Khmer, Burmese**: no suggestion in the middle of a word, because Pango finds word ends there only with
   a dictionary it does not have; suggestions after a space or punctuation work.
+- **Abbreviations and ordinals** (`Dr.`, `Mr.`, the German `am 3. Mai`): Unicode's sentence rules know no
+  abbreviation lists, so the text up to such a full stop is taken for a finished sentence and sent for correction
+  (it only changes if the model finds a real fault in it).
 - **Quality follows the model.** Gemma 4 E2B is small: it missed one Japanese correction out of eight in the bench,
   and now and then it has no suggestion. A bigger model does better, at the cost of speed.
 - **Chrome** shows the suggestion underlined at full opacity: it ignores the "prediction" hint of the Wayland
