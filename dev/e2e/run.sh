@@ -4,7 +4,7 @@
 # which finds the engine through IBUS_COMPONENT_PATH. The input source is the scenario's layout with suggestions;
 # GTK applications get the translucent suggestion style of docs/configuration.md.
 #
-#   dev/e2e/run.sh LANG OUT [--record] [--endpoint URL]      LANG: en, fr, de, ar (dev/e2e/scenarios.py)
+#   [E2E_API_KEY_FILE=FILE] dev/e2e/run.sh LANG OUT [--record] [--endpoint URL]      LANG: en, fr, de, ar (dev/e2e/scenarios.py)
 #
 # Needs gnome-shell, a language model server (default http://127.0.0.1:8033) and python3-gi with GTK 4. Run it
 # alone (one nested Shell at a time) and, on a busy machine, in its own memory-capped unit:
@@ -52,6 +52,12 @@ for po in "$ROOT"/po/*.po; do
     mkdir -p "$RUN/locale/$(basename "$po" .po)/LC_MESSAGES"
     msgfmt -o "$RUN/locale/$(basename "$po" .po)/LC_MESSAGES/ibus-llm-assist.mo" "$po"
 done
+# A server that asks for a key (llama-server --api-key-file): E2E_API_KEY_FILE names the file; it is copied into the
+# run's private configuration, where the engine and the driver look for it, and goes away with the run.
+if [ -n "${E2E_API_KEY_FILE:-}" ]; then
+    mkdir -p "$RUN/config/ibus-llm-assist"
+    install -m 600 "$E2E_API_KEY_FILE" "$RUN/config/ibus-llm-assist/api-key"
+fi
 cat >"$RUN/config/gtk-4.0/gtk.css" <<'CSS'
 text > preedit.prediction, textview > preedit.prediction { color: alpha(currentColor, 0.5); font-style: normal; }
 CSS

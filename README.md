@@ -12,7 +12,7 @@ English | [Français](README.fr.md)
 
 <p align="center">
   <img src="screenshots/en-demo.gif" width="720" alt="Recording: 'Thank you so much for' is typed, a grey suggestion 'your help with this project.' appears, Ctrl+Tab accepts it, then 'I has a question about the invoice.' is typed and corrected to 'I have a question about the invoice.', and Ctrl+Z restores it">
-  <br><sub>Real recording of a GNOME 51 session, at real speed, nothing retouched (<a href="screenshots/README.md">how it was made</a>).</sub>
+  <br><sub>Real recording of a GNOME 51 session with Gemma 4 E2B answering on the same machine (December 2026, v0.2.2). Typing speed is real; the film plays 1.9 times faster and long waits for the model are cut to 0.7 s. Nothing is retouched (<a href="screenshots/README.md">how it was made</a>).</sub>
 </p>
 
 - **Pause, and the rest of your sentence appears** in grey after the cursor. **Ctrl+Tab** takes it, or just keep

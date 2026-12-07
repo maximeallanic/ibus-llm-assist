@@ -24,6 +24,7 @@ from gi.repository import Gio, GLib, IBus  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from llm_assist.config import read_api_key  # noqa: E402
 from llm_assist.layouts import ENGINE_PREFIX  # noqa: E402
 from llm_assist.llm import DEFAULT_ENDPOINT, LlmClient, ServerConfig  # noqa: E402
 from scenarios import SCENARIOS, TITLE  # noqa: E402
@@ -150,7 +151,7 @@ def warm_up(endpoint):
         out['text'] = text
         loop.quit()
 
-    LlmClient(ServerConfig(endpoint=endpoint)).ask('Answer with one word.', 'Ready?', 2, done)
+    LlmClient(ServerConfig(endpoint=endpoint, api_key=read_api_key())).ask('Answer with one word.', 'Ready?', 2, done)
     loop.run()
     if out['text'] is None:
         sys.exit(f'the language model server at {endpoint} did not answer')

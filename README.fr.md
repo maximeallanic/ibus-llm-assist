@@ -12,7 +12,7 @@ tourne sur votre propre ordinateur.**
 
 <p align="center">
   <img src="screenshots/fr-demo.gif" width="720" alt="Enregistrement : « Bonjour, je voudrais » est tapé, une suggestion grise apparaît, Ctrl+Tab l'accepte, puis « Il a ete tres content. » est tapé et corrigé, Ctrl+Z le rétablit, et des touches mortes composent « fête »">
-  <br><sub>Enregistrement réel d'une session GNOME 51, à vitesse réelle, sans retouche (<a href="screenshots/README.md">comment il a été fait</a>).</sub>
+  <br><sub>Enregistrement réel d'une session GNOME 51, avec Gemma 4 E2B qui répond sur la même machine (décembre 2026, v0.2.2). La frappe est à vitesse réelle ; le film est lu 1,9 fois plus vite et les longues attentes du modèle sont coupées à 0,7 s. Rien n'est retouché (<a href="screenshots/README.md">comment il a été fait</a>).</sub>
 </p>
 
 - **Marquez une pause, et la suite de votre phrase s'affiche** en gris après le curseur. **Ctrl+Tab** la prend, ou
